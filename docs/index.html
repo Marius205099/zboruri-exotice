@@ -213,6 +213,8 @@ const stopsTxt = s => s === 0 ? 'direct' : s === 1 ? '1 escală' : s == null ? '
 const LEVEL = {low:'preț mic', typical:'preț obișnuit', high:'preț mare'};
 const COUNTRIES = ['Maldive','Bali','Thailanda','Mauritius'];
 const FLAG = {Maldive:'🇲🇻', Bali:'🇮🇩', Thailanda:'🇹🇭', Mauritius:'🇲🇺'};
+// Orașele de plecare apar în filtre chiar dacă scanarea curentă nu le are încă.
+const ORIGINS = {TSR:'Timișoara', CLJ:'Cluj-Napoca', BUD:'Budapesta', BEG:'Belgrad', VIE:'Viena'};
 
 const state = {country:'Toate', origins:new Set(), stops:1, month:'*'};
 const RO_MONTH = new Intl.DateTimeFormat('ro-RO',{month:'short',year:'numeric'});
@@ -377,6 +379,7 @@ Promise.all([
 ]).then(([data,hist])=>{
   // Datele scanate după regulile vechi nu se mai afișează.
   if(!data.return_checked){document.getElementById('cards').innerHTML=UPDATING;return}
+  data.origins={...ORIGINS,...data.origins};
   DATA=data;
   ROWS=data.results.filter(r=>r.options && r.options.length);
   state.origins=new Set(Object.keys(data.origins));

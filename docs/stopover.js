@@ -147,7 +147,7 @@
     renderCards(); renderHubTable(); renderList();
   }
 
-  let ORIGINS_MAP = {TSR: 'Timișoara', CLJ: 'Cluj-Napoca', BUD: 'Budapesta', BEG: 'Belgrad'};
+  let ORIGINS_MAP = ORIGINS;
   const ORIGIN_NAME = o => ORIGINS_MAP[o] || o;
 
   Promise.all([
@@ -159,7 +159,7 @@
     SD = sd;
     $('s-bagfee').textContent = sd.bag_fee_per_leg;
     if (direct) {
-      ORIGINS_MAP = direct.origins;
+      ORIGINS_MAP = {...ORIGINS, ...direct.origins};
       if (direct.return_checked) direct.results.forEach(r => { const o = r.options.find(x => x.bag_transfer === 'auto'); if (o && (!DIRECT_BEST[r.country] || o.price < DIRECT_BEST[r.country])) { DIRECT_BEST[r.country] = o.price; DIRECT_FROM[r.country] = r.origin; } });
     }
     S.origins = new Set(Object.keys(ORIGINS_MAP));
