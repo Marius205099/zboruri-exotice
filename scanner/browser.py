@@ -14,6 +14,8 @@ PAGE_TIMEOUT_SEC = 30
 REFUSED_RETRIES = 2
 REFUSED_MAX_BYTES = 1000  # Google răspunde cu un mesaj scurt când refuză cererea
 NO_RESULTS = ("No options matching", "No results returned")
+# Chromium ocupă tot mai multă memorie dacă rulează ore întregi, iar GitHub oprește atunci jobul.
+RESTART_EVERY_PAGES = 200
 
 
 class BrowserFetch:
@@ -67,6 +69,8 @@ class BrowserFetch:
             raise TimeoutError("rezultatele nu s-au încărcat")
 
     def load(self, tfs):
+        if self.pages and self.pages % RESTART_EVERY_PAGES == 0:
+            self.open_page()
         self.pages += 1
         self.answered_at, self.answer_refused = None, False
         self.page.goto(f"https://www.google.com/travel/flights?tfs={tfs}&hl=en&curr={gf.CURRENCY}", wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_SEC * 1000)
