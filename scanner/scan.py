@@ -1,7 +1,7 @@
 """Scaner de zboruri dus-întors.
 
 Caută pe Google Flights (biletele cu o singură rezervare) toate combinațiile:
-  plecare din TSR / CLJ / BUD / BEG
+  plecare din TSR / CLJ / BUD / BEG / VIE
   către Maldive, Bali, Thailanda (Phuket), Mauritius
   plecare de azi până pe 10 ian 2028, retur până pe 18 ian 2028, 7 nopți de cazare
   2 adulți + 2 copii (3 și 5 ani)
@@ -34,6 +34,7 @@ ORIGINS = {
     "CLJ": "Cluj-Napoca",
     "BUD": "Budapesta",
     "BEG": "Belgrad",
+    "VIE": "Viena",
 }
 
 DESTINATIONS = {

@@ -82,6 +82,8 @@ def tasks():
 
     for h in HUBS:
         for o in ORIGINS:
+            if o == h:  # din Viena nu are rost escala tot la Viena
+                continue
             for d in home_dates:
                 yield ("out", o, h, d, None)
             for d in ret_dates:

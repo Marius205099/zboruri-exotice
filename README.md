@@ -2,7 +2,7 @@
 
 Site care arată cele mai ieftine zboruri dus-întors pentru o familie (2 adulți + 2 copii de 3 și 5 ani):
 
-- **Plecare din:** Timișoara (TSR), Cluj-Napoca (CLJ), Budapesta (BUD), Belgrad (BEG)
+- **Plecare din:** Timișoara (TSR), Cluj-Napoca (CLJ), Budapesta (BUD), Belgrad (BEG), Viena (VIE)
 - **Destinații:** Maldive (MLE), Bali (DPS), Thailanda (Phuket, HKT), Mauritius (MRU)
 - **Plecare:** de azi până pe 10 ianuarie 2028, cu returul până pe 18 ianuarie 2028 (Google arată zboruri cu cel mult 330 de zile înainte, restul apar pe măsură ce se apropie)
 - **Cazare:** 7 nopți numărate de la aterizare (plecare 10 ian, aterizare 11 ian, retur 18 ian)
