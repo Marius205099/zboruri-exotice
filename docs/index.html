@@ -211,6 +211,7 @@ const fmtDate = s => RO_DAY.format(new Date(s + 'T12:00:00'));
 const fmtDur = m => `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
 const stopsTxt = s => s === 0 ? 'direct' : s === 1 ? '1 escală' : s == null ? '?' : `${s} escale`;
 const LEVEL = {low:'preț mic', typical:'preț obișnuit', high:'preț mare'};
+const REOPEN_RELOAD_MS = 30*1000; // după atâta timp în fundal, revenirea în pagină o reîncarcă
 const COUNTRIES = ['Maldive','Bali','Thailanda','Mauritius'];
 const FLAG = {Maldive:'🇲🇻', Bali:'🇮🇩', Thailanda:'🇹🇭', Mauritius:'🇲🇺'};
 // Orașele de plecare apar în filtre chiar dacă scanarea curentă nu le are încă.
@@ -386,6 +387,16 @@ Promise.all([
   renderMeta(); render(); renderVerify(); window.HIST=hist; renderHist(hist);
 }).catch(e=>{document.getElementById('cards').innerHTML='<p class="empty">Încă nu există date. Prima scanare rulează în curând.</p>'});
 try{const t=localStorage.getItem('tab'); if(t) document.querySelector(`.tab[data-tab="${t}"]`)?.click()}catch(e){}
+// Pe telefon, la fiecare deschidere pagina pornește de sus și cu date proaspete,
+// nu acolo unde a rămas data trecută.
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+window.scrollTo(0,0);
+addEventListener('pageshow',e=>{if(e.persisted) location.reload()});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) hiddenAt=Date.now();
+  else if(hiddenAt && Date.now()-hiddenAt>REOPEN_RELOAD_MS) location.reload();
+});
 </script>
 <script src="stopover.js"></script>
 </body>
